@@ -1,0 +1,147 @@
+<!-- create-account.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte - Mini Projet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container" style="max-width: 600px;">
+        <h2>Créer un compte</h2>
+        <form id="createAccountForm" class="login-form">
+            <div class="form-group">
+                <input type="text" id="nom" placeholder="Nom" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="prenom" placeholder="Prénom" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="pseudo" placeholder="Pseudo" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="number" id="age" placeholder="Âge" min="1" required>
+            </div>
+            <div class="form-group">
+                <select id="admin" required>
+                    <option value="">Type d'utilisateur</option>
+                    <option value="false">Visiteur</option>
+                    <option value="true">Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" id="couleur" placeholder="Couleur préférée" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="Devise" placeholder="Devise" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="Pays" placeholder="Pays" required>
+            </div>
+            <div class="form-group">
+                <input type="url" id="avatar" placeholder="URL Avatar" required>
+            </div>
+            <div class="form-group">
+                <input type="url" id="photo" placeholder="URL Photo" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="motDePasse" placeholder="Mot de passe" required>
+                <small class="password-hint">Min 8 caractères, majuscule, minuscule, chiffre, caractère spécial</small>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirmMotDePasse" placeholder="Confirmer le mot de passe" required>
+            </div>
+            
+            <button type="submit" class="btn-login">Créer le compte</button>
+            <ul id="errorList" class="error-list"></ul>
+            <p class="register-link">
+                Déjà un compte? <a href="login.html">Se connecter</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="validation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('createAccountForm');
+            const errorList = document.getElementById('errorList');
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                errorList.innerHTML = '';
+
+                const nom = document.getElementById('nom').value;
+                const prenom = document.getElementById('prenom').value;
+                const pseudo = document.getElementById('pseudo').value;
+                const email = document.getElementById('email').value;
+                const age = document.getElementById('age').value;
+                const admin = document.getElementById('admin').value === 'true';
+                const couleur = document.getElementById('couleur').value;
+                const Devise = document.getElementById('Devise').value;
+                const Pays = document.getElementById('Pays').value;
+                const avatar = document.getElementById('avatar').value;
+                const photo = document.getElementById('photo').value;
+                const motDePasse = document.getElementById('motDePasse').value;
+                const confirmMotDePasse = document.getElementById('confirmMotDePasse').value;
+
+                // Validation
+                const errors = [];
+                
+                if (!nom || !prenom || !pseudo || !email || !age || !couleur || !Devise || !Pays || !avatar || !photo) {
+                    errors.push('Tous les champs sont obligatoires');
+                }
+
+                // Validation mot de passe
+                const pwdValidation = Validation.validatePassword(motDePasse);
+                if (!pwdValidation.valid) {
+                    errors.push(...pwdValidation.errors);
+                }
+
+                if (motDePasse !== confirmMotDePasse) {
+                    errors.push('Les mots de passe ne correspondent pas');
+                }
+
+                if (errors.length > 0) {
+                    errors.forEach(err => {
+                        const li = document.createElement('li');
+                        li.textContent = err;
+                        errorList.appendChild(li);
+                    });
+                    return;
+                }
+
+                try {
+                    const newUser = {
+                        id: Math.random().toString(36).substr(2, 9),
+                        nom,
+                        prenom,
+                        pseudo,
+                        email,
+                        age,
+                        admin,
+                        couleur,
+                        Devise,
+                        Pays,
+                        avatar,
+                        photo,
+                        MotDePasse: motDePasse
+                    };
+
+                    await api.createUser(newUser);
+                    alert('Compte créé avec succès!');
+                    window.location.href = 'login.html';
+                } catch (error) {
+                    const li = document.createElement('li');
+                    li.textContent = 'Erreur lors de la création du compte';
+                    errorList.appendChild(li);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

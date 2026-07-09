@@ -1,0 +1,81 @@
+<!-- index.html (Layout principal) -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Projet JavaScript</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header-section" id="headerSection">
+            <div class="logo">
+                <i class="fas fa-user-graduate"></i>
+                <span>ISTA Hay Salam</span>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span id="userNameDisplay"></span>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Se Déconnecter
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Bar (Horizontal) -->
+        <nav class="nav-bar" id="navBar">
+            <ul id="menuHorizontal"></ul>
+        </nav>
+
+        <div class="main-content">
+            <!-- Index (Vertical Menu) -->
+            <aside class="sidebar" id="sidebar">
+                <ul id="menuVertical"></ul>
+            </aside>
+
+            <!-- Content Section -->
+            <main class="content-section" id="contentSection">
+                <div id="pageContent">
+                    <h1>Bienvenue</h1>
+                    <p>Chargement...</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="footer-section">
+            <div class="footer-content">
+                <div class="address">
+                    <p><i class="fas fa-map-marker-alt"></i> ISTA Hay Salam, Salé, Maroc</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="validation.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    
+    <!-- Pages -->
+    <script src="accueil.js"></script>
+    <script src="profile.js"></script>
+    <script src="modifier-couleur.js"></script>
+    <script src="liste-utilisateurs.js"></script>
+    <script src="details-utilisateur.js"></script>
+    <script src="modifier-utilisateur.js"></script>
+    <script src="ajouter-utilisateur.js"></script>
+    <script src="demandes.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
